@@ -3,6 +3,8 @@ const Invoice = require("../models/Invoices");
 // create
 exports.createInvoice = async (req, res) => {
   try {
+    console.log("Received invoice data:", req.body);
+    
     const invoice = await Invoice.create(req.body);
     res.status(201).json(invoice);
   } catch (error) {
